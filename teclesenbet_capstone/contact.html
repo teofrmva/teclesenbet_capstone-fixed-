@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Page settings allow the website to display correctly on different devices. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Fitness Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- The shared header contains the Fitness Hub logo and navigation links. -->
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            <svg width="48" height="48" viewBox="0 0 48 48"
+                 role="img" aria-label="Fitness Hub logo">
+                <circle cx="24" cy="24" r="22" fill="#f97316"/>
+                <text x="24" y="30" text-anchor="middle"
+                      font-size="18" font-weight="bold"
+                      fill="#111827">FH</text>
+            </svg>
+            <span>Fitness Hub</span>
+        </a>
+
+        <!-- The hamburger button opens the mobile navigation.
+             aria-expanded tells screen readers whether the menu is open. -->
+        <button class="menu-toggle" type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="main-navigation">
+            &#9776;
+        </button>
+
+        <!-- Navigation allows visitors to access all five website pages. -->
+        <nav class="site-nav" id="main-navigation"
+             aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html" aria-current="page">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- The hero introduces the purpose of the contact page. -->
+        <section class="contact-hero">
+            <h1>Contact Us</h1>
+            <p>Have questions about your fitness journey? We are here to help.</p>
+        </section>
+
+        <!-- The contact form sends messages directly to Formspree.
+             POST sends the entered information to the form endpoint. -->
+        <section class="contact-section">
+            <h2>Send Us a Message</h2>
+            <p>Fill out the form below to get in touch with Fitness Hub.</p>
+
+            <form id="contact-form"
+                  class="contact-form"
+                  action="https://formspree.io/f/mkjrdapp"
+                  method="POST">
+
+                <!-- The name field is required.
+                     Matching labels and IDs make the form accessible. -->
+                <div class="form-group">
+                    <label for="name">Your Name (Required)</label>
+                    <input type="text" id="name" name="name"
+                           autocomplete="name" required>
+                </div>
+
+                <!-- The email input checks that the email format is valid. -->
+                <div class="form-group">
+                    <label for="email">Your Email (Required)</label>
+                    <input type="email" id="email" name="email"
+                           autocomplete="email" required>
+                </div>
+
+                <!-- The subject field is optional and describes the message topic. -->
+                <div class="form-group">
+                    <label for="subject">Subject (Optional)</label>
+                    <input type="text" id="subject" name="subject">
+                </div>
+
+                <!-- The message field requires at least 10 characters.
+                     This prevents visitors from submitting very short messages. -->
+                <div class="form-group">
+                    <label for="message">Your Message (Required)</label>
+                    <textarea id="message" name="message"
+                              rows="6" minlength="10" required
+                              aria-describedby="message-help"></textarea>
+                    <small id="message-help">
+                        Enter at least 10 characters.
+                    </small>
+                </div>
+
+                <!-- The submit button sends valid information to Formspree.
+                     Formspree displays its built-in confirmation page. -->
+                <button type="submit" class="contact-submit">
+                    Send Message
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Contact details provide other ways to reach the business.
+             The address element identifies business contact information. -->
+        <section class="contact-details">
+            <h2>Other Ways to Reach Us</h2>
+
+            <address>
+                <p>
+                    <strong>Email:</strong>
+                    <a href="mailto:tst78608@email.vccs.edu">
+                        tst78608@email.vccs.edu
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    <a href="tel:+17035550100">
+                        (703) 555-0100
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    Northern Virginia, USA
+                </p>
+            </address>
+
+            <p>Fitness Hub is a student demonstration website.</p>
+        </section>
+
+    </main>
+
+    <!-- The shared footer provides copyright and additional navigation. -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Fitness Hub. All rights reserved.</p>
+
+        <p>
+            <a href="mailtotst78608@email.vccs.edu">
+                tst78608@email.vccs.edu
+            </a>
+        </p>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </footer>
+
+    <!-- The shared JavaScript file controls the mobile navigation menu. -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
+

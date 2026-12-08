@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Sets up the page and makes it responsive on different devices. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Fitness Hub</title>
+
+    <!-- Loads the shared website stylesheet. -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Loads Tailwind CSS for the pricing section. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Disables Tailwind's default reset to protect the existing website design. -->
+    <script>
+        tailwind.config = {
+            corePlugins: {
+                preflight: false
+            }
+        };
+    </script>
+</head>
+<body>
+
+    <!-- Shared header containing the SVG logo and navigation. -->
+    <header class="site-header">
+        <a href="index.html" class="logo" aria-label="Fitness Hub Home">
+            <svg width="48" height="48" viewBox="0 0 48 48"
+                 role="img" aria-label="Fitness Hub logo">
+                <circle cx="24" cy="24" r="21" fill="#f97316"></circle>
+                <text x="24" y="30" text-anchor="middle"
+                      fill="#111827" font-size="15"
+                      font-weight="bold">FH</text>
+            </svg>
+            <span>Fitness Hub</span>
+        </a>
+
+        <!-- Opens and closes the navigation on mobile devices. -->
+        <button class="menu-toggle" type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="main-navigation">
+            &#9776;
+        </button>
+
+        <!-- Navigation links connect all five website pages. -->
+        <nav id="main-navigation" class="site-nav"
+             aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html" aria-current="page">Services</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Page hero introduces the fitness services.
+             The h1 is the main heading of this page. -->
+        <section class="services-hero">
+            <h1>Our Fitness Programs</h1>
+            <p>Build strength, improve your health, and reach your fitness goals with Fitness Hub.</p>
+        </section>
+
+        <!-- Main services section uses our own CSS Grid.
+             Auto-fit allows the six cards to adjust to different screens. -->
+        <section class="features">
+
+            <div class="section-heading">
+                <h2>Explore Our Programs</h2>
+                <p>Find the right workout for your fitness journey.</p>
+            </div>
+
+            <div class="services-grid">
+
+                <!-- Card 1: Strength training with a dumbbell SVG icon. -->
+                <article class="service-card">
+                    <svg viewBox="0 0 48 48" class="service-icon"
+                         role="img" aria-label="Dumbbell icon">
+                        <g fill="none" stroke="currentColor"
+                           stroke-width="4" stroke-linecap="round">
+                            <path d="M10 24H38"/>
+                            <path d="M10 12V36M16 16V32"/>
+                            <path d="M38 12V36M32 16V32"/>
+                        </g>
+                    </svg>
+                    <h3>Strength Training</h3>
+                    <p>Build muscle, increase strength, and improve your physical performance through resistance exercises.</p>
+                    <a href="contact.html" class="btn btn-primary">
+                        Join Strength Training
+                    </a>
+                </article>
+
+                <!-- Card 2: Boxing with a boxing glove SVG icon. -->
+                <article class="service-card">
+                    <svg viewBox="0 0 48 48" class="service-icon"
+                         role="img" aria-label="Boxing glove icon">
+                        <path d="M15 28V15C15 5 37 5 37 17V27L30 34H17L8 25V19C8 15 15 16 15 22"
+                              fill="none" stroke="currentColor"
+                              stroke-width="3" stroke-linejoin="round"/>
+                        <rect x="17" y="34" width="13" height="9"
+                              rx="2" fill="currentColor"/>
+                    </svg>
+                    <h3>Boxing Training</h3>
+                    <p>Learn boxing techniques while improving your coordination, endurance, speed, and confidence.</p>
+                    <a href="contact.html" class="btn btn-primary">
+                        Join Boxing Training
+                    </a>
+                </article>
+
+                <!-- Card 3: Cardio training with a heart SVG icon. -->
+                <article class="service-card">
+                    <svg viewBox="0 0 48 48" class="service-icon"
+                         role="img" aria-label="Heart health icon">
+                        <path d="M24 40L7 23C-3 8 15 1 24 14C33 1 51 8 41 23Z"
+                              fill="none" stroke="currentColor"
+                              stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M7 24H16L20 17L26 31L31 24H41"
+                              fill="none" stroke="currentColor"
+                              stroke-width="3"/>
+                    </svg>
+                    <h3>Cardio Training</h3>
+                    <p>Improve your stamina, heart health, and energy through cardiovascular exercises.</p>
+                    <a href="contact.html" class="btn btn-primary">
+                        Join Cardio Training
+                    </a>
+                </article>
+
+                <!-- Card 4: Weight management with a scale SVG icon. -->
+                <article class="service-card">
+                    <svg viewBox="0 0 48 48" class="service-icon"
+                         role="img" aria-label="Weight scale icon">
+                        <rect x="6" y="6" width="36" height="36"
+                              rx="8" fill="none" stroke="currentColor"
+                              stroke-width="3"/>
+                        <path d="M14 20A10 10 0 0 1 34 20"
+                              fill="none" stroke="currentColor"
+                              stroke-width="3"/>
+                        <path d="M24 20L29 12"
+                              stroke="currentColor" stroke-width="3"/>
+                    </svg>
+                    <h3>Weight Management</h3>
+                    <p>Develop healthy exercise habits and work toward sustainable weight management goals.</p>
+                    <a href="contact.html" class="btn btn-primary">
+                        Explore Weight Management
+                    </a>
+                </article>
+
+                <!-- Card 5: Flexibility training with a stretching SVG icon. -->
+                <article class="service-card">
+                    <svg viewBox="0 0 48 48" class="service-icon"
+                         role="img" aria-label="Person stretching icon">
+                        <circle cx="24" cy="7" r="4" fill="currentColor"/>
+                        <path d="M24 14V29M7 17L24 14L41 17M24 29L12 42M24 29L36 42"
+                              fill="none" stroke="currentColor"
+                              stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                    <h3>Flexibility Training</h3>
+                    <p>Improve your mobility, flexibility, and range of motion through guided stretching exercises.</p>
+                    <a href="contact.html" class="btn btn-primary">
+                        Join Flexibility Training
+                    </a>
+                </article>
+
+                <!-- Card 6: Personal training with a trainer SVG icon. -->
+                <article class="service-card">
+                    <svg viewBox="0 0 48 48" class="service-icon"
+                         role="img" aria-label="Personal trainer icon">
+                        <circle cx="24" cy="12" r="7"
+                                fill="none" stroke="currentColor"
+                                stroke-width="3"/>
+                        <path d="M9 42V34C9 18 39 18 39 34V42Z"
+                              fill="none" stroke="currentColor"
+                              stroke-width="3" stroke-linejoin="round"/>
+                    </svg>
+                    <h3>Personal Training</h3>
+                    <p>Receive personalized workout guidance based on your experience, fitness level, and goals.</p>
+                    <a href="contact.html" class="btn btn-primary">
+                        Explore Personal Training
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- TAILWIND SECTION -->
+
+        <!-- This pricing section uses only Tailwind utility classes.
+             Responsive prefixes change spacing and columns on larger screens.
+             Hover classes create interactive effects.
+             Focus-visible classes support keyboard navigation. -->
+        <section class="bg-gray-800 text-gray-50 px-6 py-12 sm:px-10 md:py-16 lg:px-20">
+
+            <!-- Centers the pricing heading and description. -->
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    Choose Your Fitness Plan
+                </h2>
+                <p class="text-gray-300 text-base">
+                    Select a membership that matches your fitness goals.
+                </p>
+            </div>
+
+            <!-- Displays one column on phones and three on larger screens.
+                 Responsive gap classes adjust the spacing between cards. -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
+
+                <!-- Beginner membership plan. -->
+                <article class="flex flex-col bg-gray-900 rounded-xl p-6 border border-solid border-gray-600 shadow-lg transition duration-300 hover:shadow-2xl hover:-translate-y-1">
+
+                    <h3 class="text-2xl font-bold text-orange-300 mb-4">
+                        Beginner
+                    </h3>
+
+                    <p class="text-4xl font-bold text-white mb-2">$19</p>
+                    <p class="text-gray-300 mb-6">Per month</p>
+
+                    <ul class="list-disc pl-5 space-y-3 text-gray-300 mb-8">
+                        <li>Basic workout plans</li>
+                        <li>Beginner fitness guidance</li>
+                        <li>Stretching routines</li>
+                    </ul>
+
+                    <!-- Hover changes the button color.
+                         Focus outlines help keyboard users identify the link. -->
+                    <a href="contact.html"
+                       class="block text-center mt-auto bg-orange-500 text-gray-900 font-bold py-3 px-4 rounded-lg transition hover:bg-orange-300 hover:no-underline focus-visible:ring-4 focus-visible:ring-orange-300">
+                        Choose Beginner Plan
+                    </a>
+                </article>
+
+                <!-- Intermediate membership plan. -->
+                <article class="flex flex-col bg-gray-900 rounded-xl p-6 border-2 border-solid border-orange-500 shadow-lg transition duration-300 hover:shadow-2xl hover:-translate-y-1">
+
+                    <h3 class="text-2xl font-bold text-orange-300 mb-4">
+                        Intermediate
+                    </h3>
+
+                    <p class="text-4xl font-bold text-white mb-2">$39</p>
+                    <p class="text-gray-300 mb-6">Per month</p>
+
+                    <ul class="list-disc pl-5 space-y-3 text-gray-300 mb-8">
+                        <li>Intermediate workout plans</li>
+                        <li>Strength and cardio training</li>
+                        <li>Fitness progress guidance</li>
+                    </ul>
+
+                    <a href="contact.html"
+                       class="block text-center mt-auto bg-orange-500 text-gray-900 font-bold py-3 px-4 rounded-lg transition hover:bg-orange-300 hover:no-underline focus-visible:ring-4 focus-visible:ring-orange-300">
+                        Choose Intermediate Plan
+                    </a>
+                </article>
+
+                <!-- Advanced membership plan. -->
+                <article class="flex flex-col bg-gray-900 rounded-xl p-6 border border-solid border-gray-600 shadow-lg transition duration-300 hover:shadow-2xl hover:-translate-y-1">
+
+                    <h3 class="text-2xl font-bold text-orange-300 mb-4">
+                        Advanced
+                    </h3>
+
+                    <p class="text-4xl font-bold text-white mb-2">$59</p>
+                    <p class="text-gray-300 mb-6">Per month</p>
+
+                    <ul class="list-disc pl-5 space-y-3 text-gray-300 mb-8">
+                        <li>Advanced workout plans</li>
+                        <li>Personal training guidance</li>
+                        <li>Access to all fitness programs</li>
+                    </ul>
+
+                    <a href="contact.html"
+                       class="block text-center mt-auto bg-orange-500 text-gray-900 font-bold py-3 px-4 rounded-lg transition hover:bg-orange-300 hover:no-underline focus-visible:ring-4 focus-visible:ring-orange-300">
+                        Choose Advanced Plan
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Final call-to-action encourages visitors to contact Fitness Hub.
+             This section reuses the website's existing CSS button styles. -->
+        <section class="cta-section">
+            <h2>Ready to Start Your Fitness Journey?</h2>
+            <p>Contact us today and discover the right fitness program for you.</p>
+            <a href="contact.html" class="btn btn-primary">
+                Contact Fitness Hub
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Shared footer contains copyright, email, and navigation links. -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Fitness Hub. All rights reserved.</p>
+        <p>
+            Contact:
+            <a href="mailtotst78608@email.vccs.edu">
+                tst78608@email.vccs.edu
+
+            </a>
+        </p>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </footer>
+
+    <!-- Loads the shared JavaScript for the mobile navigation. -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
+

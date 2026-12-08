@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Sets up the Gallery page and makes it responsive.
+         The stylesheet keeps the design consistent with other pages. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Fitness Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Shared header containing the Fitness Hub SVG logo
+         and navigation links to all five pages. -->
+    <header class="site-header">
+        <a href="index.html" class="logo" aria-label="Fitness Hub Home">
+            <svg width="48" height="48" viewBox="0 0 48 48"
+                 role="img" aria-label="Fitness Hub logo">
+                <circle cx="24" cy="24" r="21" fill="#f97316"></circle>
+                <text x="24" y="30" text-anchor="middle"
+                      fill="#111827" font-size="15"
+                      font-weight="bold">FH</text>
+            </svg>
+            <span>Fitness Hub</span>
+        </a>
+
+        <!-- Hamburger button opens the navigation on mobile devices. -->
+        <button class="menu-toggle" type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="main-navigation">
+            &#9776;
+        </button>
+
+        <!-- The Gallery link is marked as the current page. -->
+        <nav id="main-navigation" class="site-nav"
+             aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="gallery.html" aria-current="page">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Gallery hero introduces the page.
+             The h1 is the main heading of the page. -->
+        <section class="gallery-hero">
+            <h1>Fitness Hub Gallery</h1>
+            <p>Explore fitness through workout photos, videos, and motivational audio.</p>
+        </section>
+
+        <!-- Photo gallery uses a responsive CSS Grid.
+             Each figure contains a photo and a visible caption.
+             Alt text describes each photo for screen reader users. -->
+        <section class="features">
+
+            <div class="section-heading">
+                <h2>Fitness in Action</h2>
+                <p>Discover different ways to stay active and build strength.</p>
+            </div>
+
+            <div class="gallery-grid">
+
+                <!-- Featured photo spans two columns on larger screens. -->
+                <figure class="gallery-photo feature">
+                    <img src="img/fitness-1.jpg"
+                         alt="An athlete lifting dumbbells inside a gym">
+                    <figcaption>Strength Training</figcaption>
+                </figure>
+
+                <!-- Photo 2 shows boxing training. -->
+                <figure class="gallery-photo">
+                    <img src="img/fitness-2.jpg"
+                         alt="A boxer punching a heavy bag during training">
+                    <figcaption>Boxing Training</figcaption>
+                </figure>
+
+                <!-- Photo 3 shows cardiovascular exercise. -->
+                <figure class="gallery-photo">
+                    <img src="img/fitness-3.jpg"
+                         alt="An athlete running on a treadmill">
+                    <figcaption>Cardio Training</figcaption>
+                </figure>
+
+                <!-- Photo 4 shows weightlifting. -->
+                <figure class="gallery-photo">
+                    <img src="img/fitness-4.jpg"
+                         alt="An athlete lifting a barbell with weights">
+                    <figcaption>Weightlifting</figcaption>
+                </figure>
+
+                <!-- Photo 5 shows stretching and flexibility. -->
+                <figure class="gallery-photo">
+                    <img src="img/fitness-5.jpg"
+                         alt="A person stretching on an exercise mat">
+                    <figcaption>Flexibility Training</figcaption>
+                </figure>
+
+                <!-- Photo 6 shows bodyweight exercises. -->
+                <figure class="gallery-photo">
+                    <img src="img/fitness-6.jpg"
+                         alt="An athlete performing push-ups on the gym floor">
+                    <figcaption>Bodyweight Training</figcaption>
+                </figure>
+
+                <!-- Photo 7 shows fitness equipment. -->
+                <figure class="gallery-photo">
+                    <img src="img/fitness-7.jpg"
+                         alt="Rows of dumbbells arranged on a gym equipment rack">
+                    <figcaption>Gym Equipment</figcaption>
+                </figure>
+
+                <!-- Photo 8 shows personal training. -->
+                <figure class="gallery-photo">
+                    <img src="img/fitness-8.jpg"
+                         alt="A personal trainer helping an athlete perform an exercise">
+                    <figcaption>Personal Training</figcaption>
+                </figure>
+
+            </div>
+        </section>
+
+        <!-- Video section allows visitors to watch a workout.
+             Controls provide play, pause, volume, and seeking.
+             Metadata loads basic video information before playback.
+             The video does not play automatically. -->
+        <section class="gallery-media">
+
+            <h2>Workout Video</h2>
+            <p>Watch a short fitness workout demonstration.</p>
+
+            <figure class="media-figure">
+
+                <video controls preload="metadata" width="800"
+                       aria-label="Fitness workout demonstration">
+                    <source src="media/workout.mp4" type="video/mp4">
+
+                    Your browser does not support embedded video.
+                    <a href="media/workout.mp4">
+                        Download the fitness workout video
+                    </a>
+                </video>
+
+                <!-- The caption provides a description of the video. -->
+                <figcaption>
+                    A short workout video demonstrating physical exercise
+                    and active fitness training.
+                </figcaption>
+
+            </figure>
+
+        </section>
+
+        <!-- Audio section provides a motivational fitness recording.
+             Controls allow visitors to play and pause the audio.
+             No autoplay is used for accessibility. -->
+        <section class="gallery-media">
+
+            <h2>Fitness Motivation</h2>
+            <p>Stay motivated and focused on your fitness goals.</p>
+
+            <figure class="media-figure">
+
+                <audio controls preload="metadata"
+                       aria-label="Fitness motivation recording">
+                    <source src="media/motivation.mp3" type="audio/mpeg">
+
+                    Your browser does not support embedded audio.
+                    <a href="media/motivation.mp3">
+                        Download the fitness motivation recording
+                    </a>
+                </audio>
+
+                <!-- The caption explains what visitors will hear. -->
+                <figcaption>
+                    Listen to a motivational fitness message about
+                    staying consistent and working toward your goals.
+                </figcaption>
+
+            </figure>
+
+        </section>
+
+        <!-- Final call-to-action directs visitors to the Contact page. -->
+        <section class="cta-section">
+            <h2>Start Your Fitness Journey</h2>
+            <p>Contact Fitness Hub to learn more about our fitness programs.</p>
+            <a href="contact.html" class="btn btn-primary">
+                Contact Fitness Hub
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Shared footer contains copyright, contact information,
+         and navigation links to all five pages. -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Fitness Hub. All rights reserved.</p>
+
+        <p>
+            Contact:
+            <a href="mailto:tst78608@email.vccs.edu">
+                tst78608@email.vccs.edu
+            </a>
+        </p>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </footer>
+
+    <!-- Loads the shared JavaScript for mobile navigation. -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
+
+    

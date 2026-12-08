@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media | Fitness Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Shared header keeps navigation consistent across all pages. -->
+    <header class="site-header">
+        <a href="index.html" class="logo">Fitness Hub</a>
+
+        <!-- Mobile menu button makes navigation accessible on smaller screens. -->
+        <button class="menu-toggle" type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="main-navigation">
+            &#9776;
+        </button>
+
+        <nav id="main-navigation" class="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="media.html" aria-current="page">Media</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Introduces visitors to the purpose of the media page. -->
+        <section class="media-hero">
+            <h1>Fitness Media</h1>
+            <p>Stay motivated, learn new exercises, and build healthier habits.</p>
+        </section>
+
+        <section class="media-grid">
+
+            <!-- Video controls allow visitors to watch at their own pace. -->
+            <article class="media-card">
+                <h2>Workout Video</h2>
+                <p>Get inspired to stay active and improve your fitness.</p>
+
+                <video controls preload="metadata" playsinline>
+                    <source src="media/workout.mp4" type="video/mp4">
+                    Your browser does not support video playback.
+                </video>
+            </article>
+
+            <!-- Audio controls give visitors control over playback and volume. -->
+            <article class="media-card">
+                <h2>Fitness Motivation</h2>
+                <p>Stay focused and committed to your fitness journey.</p>
+
+                <audio controls preload="metadata">
+                    <source src="media/motivation.mp3" type="audio/mpeg">
+                    Your browser does not support audio playback.
+                </audio>
+            </article>
+
+        </section>
+
+        <!-- Expandable content provides additional interactivity without JavaScript. -->
+        <section class="media-tips">
+            <h2>Fitness Tips</h2>
+
+            <details>
+                <summary>How can I stay consistent?</summary>
+                <p>Create a realistic workout schedule and track your progress.</p>
+            </details>
+
+            <details>
+                <summary>Why is recovery important?</summary>
+                <p>Rest helps your muscles recover and prepares your body for future workouts.</p>
+            </details>
+
+            <details>
+                <summary>How can I stay motivated?</summary>
+                <p>Set achievable goals and celebrate small improvements.</p>
+            </details>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Fitness Hub. All rights reserved.</p>
+    </footer>
+
+    <!-- Loads the shared JavaScript for navigation and interactive features. -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>

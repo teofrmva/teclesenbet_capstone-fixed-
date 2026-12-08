@@ -1,0 +1,1143 @@
+
+/* ========================================
+   FITNESS HUB - SHARED STYLESHEET
+   ======================================== */
+
+/* Shared colors keep the website design consistent. */
+:root {
+    --background: #111827;
+    --surface: #1f2937;
+    --primary: #f97316;
+    --accent: #fdba74;
+    --text: #f9fafb;
+    --muted: #d1d5db;
+    --border: #374151;
+}
+
+/* Removes default spacing and prevents sizing problems. */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Sets the website's main font, colors, and readable text size. */
+body {
+    font-family: Arial, sans-serif;
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    line-height: 1.6;
+    background-color: var(--background);
+    color: var(--text);
+}
+
+/* Prevents images from overflowing their containers. */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Keeps links consistent with the website colors. */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Fluid typography adjusts headings to different screen sizes. */
+h1 {
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: clamp(1.7rem, 3vw, 2.6rem);
+    line-height: 1.25;
+    margin-bottom: 16px;
+}
+
+h3 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+p {
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    color: var(--muted);
+}
+
+/* Visible focus helps visitors navigate using a keyboard. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   HEADER AND NAVIGATION
+   ======================================== */
+
+/* Sticky navigation keeps links available while scrolling. */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 20px;
+    padding: 16px 6%;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Flexbox places the logo beside the website name. */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo img,
+.logo svg {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.logo:hover {
+    text-decoration: none;
+}
+
+/* Navigation links are arranged horizontally on larger screens. */
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.site-nav a {
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+/* Highlights the current page and hovered navigation links. */
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+    color: var(--accent);
+}
+
+/* The hamburger button replaces navigation on smaller screens. */
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--muted);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 24px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+/* ========================================
+   HOME PAGE
+   ======================================== */
+
+/* The hero introduces visitors to Fitness Hub. */
+.hero {
+    min-height: 80vh;
+    min-height: 80dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 28px;
+    padding: 70px 6%;
+    background: linear-gradient(145deg, #111827, #263449);
+}
+
+/* Limits text width to improve readability. */
+.hero-content {
+    max-width: 850px;
+}
+
+.hero-content p {
+    max-width: 650px;
+    margin: 0 auto 28px;
+}
+
+/* Allows the fitness illustration to resize naturally. */
+.hero-image {
+    width: min(100%, 380px);
+    height: auto;
+}
+
+/* ========================================
+   REUSABLE BUTTONS
+   ======================================== */
+
+/* Shared button styles maintain consistency across pages. */
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 12px 26px;
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+/* Orange buttons provide a recognizable call to action. */
+.btn-primary {
+    background-color: var(--primary);
+    color: #111827;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent);
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+/* Secondary buttons provide an alternative action. */
+.btn-secondary {
+    background-color: transparent;
+    border: 2px solid var(--primary);
+    color: var(--accent);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary);
+    color: #111827;
+    text-decoration: none;
+}
+
+/* ========================================
+   HOME FEATURES
+   ======================================== */
+
+/* Section spacing separates different types of content. */
+.features {
+    padding: 80px 6%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* CSS Grid adjusts feature cards to available screen space. */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Cards organize information into readable sections. */
+.feature-card {
+    background-color: var(--surface);
+    padding: 32px 24px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    text-align: center;
+    transition: transform 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 18px;
+    color: var(--primary);
+}
+
+.feature-card h3 {
+    margin-bottom: 12px;
+}
+
+/* Encourages visitors to explore more of the website. */
+.cta-section {
+    text-align: center;
+    padding: 80px 6%;
+    background-color: var(--surface);
+}
+
+.cta-section p {
+    margin-bottom: 28px;
+}
+
+/* ========================================
+   ABOUT PAGE
+   ======================================== */
+
+/* Uses the same hero design as the other pages. */
+.about-hero {
+    padding: 80px 6%;
+    text-align: center;
+    background: linear-gradient(145deg, #111827, #263449);
+}
+
+.about-hero p {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Adds comfortable spacing around the About page content. */
+.about-section,
+.about-story,
+.story-section,
+.values-section,
+.team-section,
+.about-values,
+.about-team,
+.story,
+.values,
+.team {
+    padding: 60px 6%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Limits story text width so paragraphs remain readable. */
+.about-story p,
+.story-section p,
+.story p {
+    max-width: 850px;
+    margin-bottom: 20px;
+}
+
+/* Grid organizes the story text and supporting content. */
+.about-grid,
+.story-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 32px;
+}
+
+/* Responsive grids organize values and team members. */
+.values-grid,
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 240px), 1fr)
+    );
+    gap: 24px;
+    margin-top: 30px;
+}
+
+/* Shared cards maintain a consistent visual design. */
+.value-card,
+.team-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px 24px;
+    text-align: center;
+    transition: transform 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.value-card:hover,
+.team-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+}
+
+.team-card img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 20px;
+}
+
+.about-grid img,
+.story-grid img {
+    width: 100%;
+    border-radius: 14px;
+}
+
+/* ========================================
+   SERVICES PAGE
+   ======================================== */
+
+/* Introduces the available fitness programs. */
+.services-hero {
+    padding: 80px 6%;
+    text-align: center;
+    background: linear-gradient(145deg, #111827, #263449);
+}
+
+.services-hero p {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.services-section,
+.pricing-section {
+    padding: 60px 6%;
+}
+
+/* Auto-fit allows cards to wrap on smaller screens. */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 240px), 1fr)
+    );
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Flexbox keeps card content and buttons aligned. */
+.service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px 24px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Orange icons match the Fitness Hub color palette. */
+.service-icon {
+    width: 56px;
+    height: 56px;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    margin-bottom: 24px;
+}
+
+/* Pushes buttons to the bottom for consistent alignment. */
+.service-card .btn {
+    margin-top: auto;
+    width: 100%;
+}
+
+/* ========================================
+   GALLERY PAGE
+   ======================================== */
+
+/* Matches the hero design used throughout the website. */
+.gallery-hero {
+    padding: 80px 6%;
+    text-align: center;
+    background: linear-gradient(145deg, #111827, #263449);
+}
+
+.gallery-hero p {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.gallery-section {
+    padding: 60px 6%;
+}
+
+/* A twelve-column grid creates a responsive bento gallery. */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Regular photographs occupy four grid columns. */
+.gallery-photo {
+    grid-column: span 4;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    min-width: 0;
+}
+
+/* Featured photographs receive additional space. */
+.gallery-photo.feature {
+    grid-column: span 8;
+}
+
+/* Object-fit prevents photographs from becoming distorted. */
+.gallery-photo img {
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* A subtle hover animation adds visual feedback. */
+.gallery-photo:hover img {
+    transform: scale(1.04);
+}
+
+.gallery-photo figcaption {
+    padding: 16px;
+    text-align: center;
+    color: var(--text);
+    font-weight: bold;
+}
+
+/* Organizes multimedia content within the gallery. */
+.gallery-media {
+    padding: 60px 6%;
+    text-align: center;
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
+}
+
+.gallery-media p {
+    margin-bottom: 24px;
+}
+
+.media-figure {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Responsive media players prevent horizontal overflow. */
+.media-figure video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 12px;
+    background-color: #000000;
+}
+
+.media-figure audio {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.media-figure figcaption {
+    margin-top: 16px;
+    color: var(--muted);
+}
+
+.media-figure a {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+/* ========================================
+   MEDIA PAGE
+   ======================================== */
+
+/* Introduces the workout video and motivational audio. */
+.media-hero {
+    text-align: center;
+    padding: 80px 6%;
+    background: linear-gradient(145deg, #111827, #263449);
+}
+
+.media-hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 15px;
+}
+
+.media-hero p {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Grid automatically adjusts the media cards to screen width. */
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 300px), 1fr)
+    );
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 6%;
+}
+
+/* Dark cards match the existing Fitness Hub design. */
+.media-card {
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 14px;
+    min-width: 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.media-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+}
+
+.media-card p {
+    color: var(--muted);
+}
+
+/* Video and audio players shrink to fit mobile screens. */
+.media-card video,
+.media-card audio {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+.media-card video {
+    height: auto;
+    background-color: #000000;
+}
+
+/* Expandable fitness tips provide additional interactivity. */
+.media-tips {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 6% 60px;
+}
+
+.media-tips h2 {
+    text-align: center;
+}
+
+.media-tips details {
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 8px;
+    transition: border-color 0.2s ease;
+}
+
+.media-tips details:hover {
+    border-color: var(--primary);
+}
+
+.media-tips summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.media-tips details[open] summary {
+    color: var(--accent);
+}
+
+.media-tips details p {
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+/* ========================================
+   CONTACT PAGE
+   ======================================== */
+
+/* Uses the shared hero design to introduce the contact page. */
+.contact-hero {
+    padding: 80px 6%;
+    background: linear-gradient(145deg, #111827, #263449);
+    text-align: center;
+    color: var(--text);
+}
+
+.contact-hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 16px;
+}
+
+.contact-hero p {
+    color: var(--muted);
+}
+
+/* Limits form width so it remains comfortable to use. */
+.contact-section {
+    padding: 60px 6%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.contact-section h2,
+.contact-section > p {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Grid separates form fields with consistent spacing. */
+.contact-form {
+    display: grid;
+    gap: 24px;
+    padding: 30px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+/* Keeps each label close to its associated input. */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: var(--text);
+}
+
+/* Inputs use readable colors and responsive widths. */
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+    background-color: var(--background);
+    color: var(--text);
+    border: 1px solid #9ca3af;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9ca3af;
+}
+
+/* Focus indicators improve keyboard accessibility. */
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Allows vertical resizing without breaking the layout. */
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-group small {
+    color: var(--muted);
+}
+
+/* Orange submit button matches the other website buttons. */
+.contact-submit {
+    background-color: var(--primary);
+    color: #111827;
+    padding: 15px 24px;
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.contact-submit:hover {
+    background-color: var(--accent);
+}
+
+/* Contact information remains centered and readable. */
+.contact-details {
+    padding: 60px 6%;
+    text-align: center;
+    background-color: var(--surface);
+}
+
+.contact-details h2 {
+    margin-bottom: 24px;
+}
+
+.contact-details address {
+    font-style: normal;
+    overflow-wrap: anywhere;
+}
+
+.contact-details p {
+    margin: 12px 0;
+}
+
+.contact-details a {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+/* ========================================
+   SHARED FOOTER
+   ======================================== */
+
+/* The same footer design creates consistency across pages. */
+.site-footer {
+    padding: 36px 6%;
+    text-align: center;
+    background-color: #0b1220;
+    border-top: 1px solid var(--border);
+}
+
+.site-footer p {
+    margin-bottom: 12px;
+}
+
+.site-footer a:hover {
+    color: var(--accent);
+}
+
+/* Wrapping prevents footer links from overflowing on phones. */
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    margin-top: 18px;
+}
+
+/* ========================================
+   BACK-TO-TOP BUTTON
+   ======================================== */
+
+/* Fixed positioning keeps the button available while scrolling. */
+#back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 48px;
+    height: 48px;
+    background-color: var(--primary);
+    color: #111827;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+/* Hover feedback helps visitors recognize the button. */
+#back-to-top:hover {
+    background-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+#back-to-top:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+}
+
+/* JavaScript controls when the button becomes visible. */
+#back-to-top[hidden] {
+    display: none;
+}
+
+/* ========================================
+   SCROLL ANIMATIONS
+   ======================================== */
+
+/* Sections gently move into place as visitors scroll. */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease,
+                transform 0.6s ease;
+}
+
+/* JavaScript adds the visible class when sections enter view. */
+.scroll-reveal.visible,
+.scroll-reveal:focus-within {
+    opacity: 1;
+    transform: none;
+}
+
+/* ========================================
+   TABLET RESPONSIVE DESIGN
+   ======================================== */
+
+/* Adjusts navigation and gallery layouts on medium screens. */
+@media (max-width: 900px) {
+
+    .site-header {
+        padding: 14px 4%;
+    }
+
+    .site-nav {
+        gap: 16px;
+    }
+
+    .gallery-photo {
+        grid-column: span 6;
+    }
+
+    .gallery-photo.feature {
+        grid-column: span 12;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-grid,
+    .story-grid {
+        gap: 24px;
+    }
+}
+
+/* ========================================
+   MOBILE NAVIGATION
+   ======================================== */
+
+/* The hamburger menu prevents crowded navigation on phones. */
+@media (max-width: 850px) {
+
+    .site-header {
+        flex-wrap: wrap;
+        padding: 14px 6%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .site-header .site-nav {
+        display: none;
+        position: static;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 12px 0;
+        background-color: var(--surface);
+        max-height: 65vh;
+        overflow-y: auto;
+    }
+
+    /* Supports the existing JavaScript menu classes. */
+    body.menu-open .site-header .site-nav,
+    .site-header .site-nav.open {
+        display: flex;
+    }
+
+    /* Larger tap areas improve touchscreen navigation. */
+    .site-nav a {
+        display: block;
+        padding: 12px 8px;
+    }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+   ======================================== */
+
+/* Single-column layouts prevent horizontal scrolling. */
+@media (max-width: 767px) {
+
+    .hero {
+        min-height: auto;
+        padding: 55px 6%;
+    }
+
+    .hero-image {
+        width: min(100%, 320px);
+    }
+
+    .feature-grid,
+    .about-grid,
+    .story-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features,
+    .cta-section,
+    .about-hero,
+    .services-hero,
+    .gallery-hero,
+    .media-hero,
+    .contact-hero {
+        padding: 55px 6%;
+    }
+
+    .about-section,
+    .about-story,
+    .story-section,
+    .values-section,
+    .team-section,
+    .about-values,
+    .about-team,
+    .story,
+    .values,
+    .team {
+        padding: 40px 6%;
+    }
+
+    .services-section,
+    .pricing-section,
+    .gallery-section,
+    .media-grid,
+    .contact-section,
+    .contact-details {
+        padding: 40px 6%;
+    }
+}
+
+/* Additional adjustments for smaller mobile devices. */
+@media (max-width: 600px) {
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .gallery-photo,
+    .gallery-photo.feature {
+        grid-column: span 1;
+    }
+
+    .gallery-photo img {
+        height: 220px;
+    }
+
+    .gallery-media {
+        padding: 45px 6%;
+    }
+
+    .contact-form {
+        padding: 18px;
+    }
+
+    .contact-submit {
+        width: 100%;
+    }
+
+    .media-card {
+        padding: 20px;
+    }
+
+    .media-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .logo {
+        font-size: 1.15rem;
+    }
+
+    .logo img,
+    .logo svg {
+        width: 40px;
+        height: 40px;
+    }
+
+    #back-to-top {
+        bottom: 18px;
+        right: 18px;
+    }
+}
+
+/* ========================================
+   DESKTOP RESPONSIVE DESIGN
+   ======================================== */
+
+/* Larger screens provide space for a side-by-side hero layout. */
+@media (min-width: 1024px) {
+
+    .hero {
+        flex-direction: row;
+        text-align: left;
+        gap: 60px;
+    }
+
+    .hero-content {
+        flex: 1;
+        max-width: 700px;
+    }
+
+    .hero-content p {
+        margin: 0 0 28px;
+    }
+
+    .hero-image {
+        width: min(40%, 450px);
+    }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+   ======================================== */
+
+/* Disables decorative movement when visitors prefer less motion. */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .scroll-reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .feature-card:hover,
+    .service-card:hover,
+    .value-card:hover,
+    .team-card:hover,
+    .media-card:hover,
+    .gallery-photo:hover img,
+    .btn-primary:hover,
+    #back-to-top:hover {
+        transform: none;
+    }
+}
